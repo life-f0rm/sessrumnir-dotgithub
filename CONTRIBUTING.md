@@ -23,7 +23,7 @@ issue or a pull request.
    | --- | --- | --- |
    | `fix:` | bug fix | patch |
    | `feat:` | new feature | minor |
-   | `feat!:`, `fix!:` | breaking change | major; minor before 1.0.0 |
+   | `feat!:`, `fix!:`, `refactor!:` | breaking change | major; minor before 1.0.0 |
    | `docs:` `test:` `ci:` `chore:` `refactor:` | no behaviour change | none |
 
 5. Required checks: `lint`, `sanity`, `molecule`, `trivy`, `conventional`. All must
@@ -149,6 +149,21 @@ collections:
     type: git
     version: v0.2.1
 ```
+
+## Retiring a feature
+
+A collection never removes anything in a patch release.
+
+- **Before 1.0.0**, one pull request removes the feature. Its title is marked
+  breaking, for example `refactor!:`, so it releases as a minor version. It
+  adds tasks that clean up what the feature left on hosts, and an assert that
+  fails with a clear message while a retired variable is still set. Argument
+  specs ignore unknown variables, so nothing else would notice it.
+- **From 1.0.0**, deprecate the feature in a minor release: the pull request
+  title names the deprecation, so it reaches the changelog, the role README
+  marks it deprecated, and the role warns when its variable is set. The next
+  major release removes it, with tasks that clean up hosts. The major release
+  after that drops the clean-up tasks.
 
 ## After the merge
 
